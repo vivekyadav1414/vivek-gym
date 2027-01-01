@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vivek Gym</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vivek Gym"><meta name="theme-color" content="#1b4fa8">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAChElEQVR4nO3cQW4aQRBAURz5Fs6dnF2uaO9yqBwk20jhE+xh6Br83hIJq6b5apB6xk8vr28nOOfb6gGYSxwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZCeVw9w+v3r578vfv/xfv9J1hq4Dot3jrMrcuH1RzVzHVbGcfnKv04fY9dhWRzXXPNX6GPyOvhBShIHSRwkcZDEQRIHSRwkcZDEQRIHSRyk9Uf2W0w75p42z0YH3jmmHXNPm2e7o8Yx7Zh72jw3ccg4ph1zT5vnVg4ZB/chDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SE8vr287/ekjPqlxUDs9cWnnIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEg73uxz2ZW3Ap29jWXLe/fwSNfyNzsHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZAOGcc1D3Hc80GPafPcyiHjOP1vre//SUyb5yaOGsepV3zVJzFtnu2eVw+wybR1nzbPRgfeOdibOEjiIImDJA6SOEjiIImDJA6SOEjiIC2L41GPuT9q8jqs3Dke8pj7E8auw+Kvlcc75v6cmeuw7D8YM58fpCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkP4A/DBq3SCqXpMAAAAASUVORK5CYII="><link rel="manifest" id="mf">
+<style>
+:root{color-scheme:light;--bg:#eef0f2;--card:#fff;--ink:#17191d;--dim:#5d646e;--line:#d5d9df;--a:#1b4fa8;--b:#c22f2f;--ok:#1d7a46}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#131518;--card:#1e2126;--ink:#f0f1f3;--dim:#9aa2ad;--line:#353a42;--a:#3f7ae0;--b:#e05252;--ok:#35a366}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 12px calc(110px + env(safe-area-inset-bottom))}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;position:sticky;top:env(safe-area-inset-top);background:var(--bg);z-index:2}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:42px}
+button{padding:0 14px;white-space:nowrap}.on,.go{background:var(--a);color:#fff;border-color:var(--a)}.go{width:100%;font-weight:700;min-height:52px;margin:8px 0}
+h1{font:800 32px "Avenir Next Condensed",-apple-system,sans-serif;margin:8px 0}h2{font-size:17px;margin:0}
+section{background:var(--card);border-radius:12px;padding:12px;margin:10px 0;border-left:8px solid var(--a)}section.B{border-left-color:var(--b)}
+small,p{color:var(--dim)}.row{display:grid;grid-template-columns:24px 1fr 1fr 1.3fr 44px;gap:5px;margin-top:6px;align-items:center}
+.row input{width:100%;min-width:0;padding:0 6px}.ok{background:var(--ok);color:#fff}
+label{display:flex;gap:10px;align-items:center;min-height:38px}label input{width:22px;min-height:22px}
+#t{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:none;justify-content:space-between;align-items:center;font-size:22px;z-index:3}
+</style></head><body><nav id="nav"></nav><main id="m"></main>
+<div id="t"><b id="tv"></b><span><button data-act="add">+30 s</button> <button data-act="stop">Stop</button></span></div>
+<script>
+const DAYS=[
+['Chest, front & side delts, light triceps','Bench first while freshest. Keep triceps light: arms day is only two days away.',`Flat Barbell Bench Press|Chest: mid|4|5-7|180
+Incline Barbell Bench Press (30°)|Chest: upper|3|6-8|180
+Weighted Chest Dip (forward lean)|Chest: lower|3|6-10|120
+Flat Dumbbell Fly|Chest: mid, deep stretch|2|10-12|90
+Seated Dumbbell Shoulder Press|Front delts|3|6-8|180
+Standing Dumbbell Lateral Raise|Side delts|4|10-12|75
+Rope Triceps Pushdown|Triceps: lateral (light)|3|10-12|60`],
+['Back, traps, rear delts, forearms','Brace hard, neutral spine on deadlifts and rows. Stop a set when form breaks.',`Conventional Deadlift|Lower back, posterior chain|3|4-6|180
+Weighted Pull-Up|Lats: width|4|5-8|180
+Barbell Bent-Over Row|Mid back|4|6-8|120
+Close-Grip Seated Cable Row|Lats and mid back|3|8-10|90
+Barbell Shrug|Upper traps|3|8-10|90
+Bent-Over Dumbbell Reverse Fly|Rear delts|3|12-15|75
+Cable Face Pull|Rear delts, lower traps, rotator cuff|3|12-15|60
+Barbell Wrist Curl|Forearm flexors|2|12-15|60
+Farmer's Carry|Grip, traps|3|30-40 m|90`],
+['Arms: biceps, triceps, forearms','Alternate one triceps and one biceps exercise. Elbows stay still; no swinging.',`Close-Grip Bench Press|Triceps: all heads|3|6-8|120
+EZ-Bar Curl|Biceps: both heads|4|6-8|120
+Lying EZ-Bar Skull Crusher|Triceps: long head|3|8-10|90
+Incline Dumbbell Curl|Biceps: long head|3|8-10|90
+Reverse-Grip Triceps Pushdown|Triceps: medial|3|10-12|75
+EZ-Bar Preacher Curl|Biceps: short head|3|8-10|90
+Dumbbell Hammer Curl|Brachialis, brachioradialis|3|8-10|75
+Reverse EZ-Bar Curl|Forearm extensors|3|10-12|60
+Plate Pinch Hold|Pinch grip|3|20-30 sec|60`],
+['Legs + core','Warm up squats with 3–4 ramp sets. Core after the heavy lifts, never before.',`Barbell Back Squat|Quads, glutes|4|5-8|180
+Romanian Deadlift|Hamstrings, glutes|3|6-8|180
+45° Leg Press|Quads|3|8-10|120
+Lying Leg Curl|Hamstrings|3|8-10|90
+Leg Extension|Rectus femoris|3|10-12|75
+Standing Calf Raise|Gastrocnemius|4|8-12|75
+Hanging Leg Raise|Lower abs|3|10-15|60
+Kneeling Cable Crunch|Upper abs|3|10-15|60
+Pallof Press (per side)|Obliques, deep core|3|10|45
+Front Plank|Deep core|3|45-60 sec|45`],
+['Chest, front & side delts, light triceps','Pause one second at the bottom of presses and flyes.',`Incline Dumbbell Press|Chest: upper|3|8-12|120
+Machine Chest Press|Chest: mid|3|8-12|120
+High-to-Low Cable Crossover|Chest: lower|3|12-15|75
+Low-to-High Cable Fly|Chest: upper|2|12-15|75
+Pec Deck Fly|Chest: mid, squeeze|2|12-15|75
+Arnold Press|Front and side delts|3|8-12|120
+Behind-the-Body Cable Lateral Raise|Side delts: stretch|3|12-15|60
+Machine Lateral Raise|Side delts|2|15-20|60
+Cable Front Raise|Front delts|2|12-15|60
+Cross-Body Cable Triceps Extension|Triceps (light)|3|12-15|60`],
+['Back, traps, rear delts, forearms','Lead every pull with the elbows. Let the shoulder blades travel fully.',`Chest-Supported T-Bar Row|Mid back|4|8-12|120
+Wide-Grip Lat Pulldown|Lats, teres major|3|10-12|90
+Single-Arm Dumbbell Row|Lower lats|3|10-12|75
+Straight-Arm Cable Pulldown|Lats: isolation|3|12-15|60
+45° Back Extension|Lower back|3|12-15|75
+Incline Dumbbell Shrug|Middle and upper traps|3|12-15|60
+Prone Incline Y-Raise|Lower traps|2|12-15|60
+Reverse Pec Deck|Rear delts|4|12-20|60
+Dumbbell Reverse Wrist Curl|Forearm extensors|2|15-20|45
+Dead Hang|Support grip|3|30-45 sec|60`],
+['Arms: biceps, triceps, forearms','Clean reps, full stretch at the bottom of every curl.',`Overhead Rope Triceps Extension|Triceps: long head|3|10-12|75
+Bayesian Cable Curl|Biceps: long head|3|10-12|75
+Smith Machine JM Press|Triceps: medial, lateral|3|8-10|90
+Spider Curl|Biceps: short head|3|10-12|75
+Dumbbell Triceps Kickback|Triceps: lateral|2|12-15|60
+Zottman Curl|Brachialis, forearms|3|10-12|75
+Diamond Push-Up|Triceps: medial|2|near failure|60
+Concentration Curl|Biceps: short head|2|12-15|60
+Behind-the-Back Cable Wrist Curl|Forearm flexors|3|12-15|45
+Wrist Roller|Forearms, grip|3|1 round|60`],
+['Legs + core','Control split squat and sissy squat. Hold a support if balance limits you.',`Hack Squat|Quads|3|10-12|120
+Bulgarian Split Squat (per leg)|Vastus medialis, glutes|3|8-12|90
+Barbell Hip Thrust|Glutes|3|8-12|120
+Seated Leg Curl|Hamstrings|3|12-15|75
+Sissy Squat|Rectus femoris|2|10-15|75
+Cable Hip Abduction (per side)|Glute medius|2|15|45
+Single-Leg DB Calf Raise (per leg)|Gastrocnemius|3|10-15|60
+Seated Calf Raise|Soleus|3|15-20|60
+Reverse Crunch|Lower abs|3|12-15|45
+Decline Sit-Up|Upper abs|3|10-15|60
+Cable Woodchopper (per side)|Obliques|3|12|45
+Stomach Vacuum|Deep core|4|15-20 sec|30`]];
+const KEY='vgym',$=s=>document.querySelector(s),leg=d=>d%4==3;
+let S={rot:1,logs:{},daily:{},w1:false},canSave=true;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){canSave=false}
+const save=()=>{if(canSave)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Save failed. Export a backup.')}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const esc=v=>String(v??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const log=(d,r=S.rot)=>S.logs[r+'-'+d];
+const mk=d=>S.logs[S.rot+'-'+d]||(S.logs[S.rot+'-'+d]={sets:{},c:{},w1:S.w1&&S.rot==1&&new Date()<new Date(2027,0,9)});
+const ex=d=>DAYS[d][2].split('\n').map(l=>{const[n,m,s,reps,rest]=l.split('|');const u=/ m$/.test(reps)?'metres':/sec/.test(reps)?'seconds':/round/.test(reps)?'rounds':'reps';return{n,m,reps,u,rest:+rest,s:Math.max(1,s-(log(d)?.w1??(S.w1&&S.rot==1&&new Date()<new Date(2027,0,9))?1:0))}});
+const next=()=>[0,1,2,3,4,5,6,7].find(d=>!log(d)?.done);
+const vol=d=>{const L=log(d);if(!L)return 0;const E=ex(d);return Math.round(Object.entries(L.sets).reduce((t,[k,x])=>E[k.split('-')[0]].u=='reps'?t+(+x.w||0)*(+x.r||0):t,0))};
+function dates(){let c=new Date(2027,0,2),t=new Date();t.setHours(0,0,0,0);const out={};
+const done=Object.entries(S.logs).filter(([k,l])=>l.done).sort((a,b)=>a[1].done<b[1].done?-1:1).pop();
+if(done){c=new Date(done[1].done+'T00:00');c.setDate(c.getDate()+(done[0].split('-')[1]%4==3?2:1))}
+for(let d=0;d<8;d++){if(log(d)?.done){out[d]=log(d).done;continue}if(c<t)c=new Date(t);if(c.getDay()==0)c.setDate(c.getDate()+1);out[d]=iso(c);c.setDate(c.getDate()+(leg(d)?2:1))}return out}
+const nice=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+const title=d=>`Day ${d+1} · Session ${d<4?'A':'B'}`;
+const box=(store,k,text)=>`<label><input type="checkbox" data-chk="${store}" data-k="${k}" ${(store=='c'?log(view)?.c[k]:S.daily[iso(new Date())]?.[k])?'checked':''}>${text}</label>`;
+const card=(h,body,d)=>`<section class="${d>3?'B':''}"><h2>${h}</h2>${body}</section>`;
+let view='today';
+function daily(){return card('Aaj ke daily targets',['Protein 150–170 g','Water 3.5–4 L','Sleep 7–8 hours','Steps 8,000–10,000','Calorie deficit ~300 kcal'].map((x,i)=>box('d',i,x)).join(''))}
+function render(){
+$('#nav').innerHTML=['today','plan',0,1,2,3,4,5,6,7].map(v=>`<button data-view="${v}" class="${v===view?'on':''}">${v==='today'?'Today':v==='plan'?'Schedule':'Day '+(v+1)}</button>`).join('');
+const D=dates();let h='';
+if(view==='today'){const d=next();h=`<h1>${new Date().getDay()?'Next session':'Sunday, gym closed'}</h1>`;
+if(d==null)h+=`<p>Rotation ${S.rot} complete.</p><button class="go" data-act="rot">Next Rotation</button>`;
+else h+=card(title(d),`<p><b>${DAYS[d][0]}</b><br>${nice(D[d])} · Rotation ${S.rot}</p><ol>${ex(d).map(e=>`<li>${e.n} <small>${e.s}×${e.reps}</small></li>`).join('')}</ol><button class="go" data-view="${d}">${log(d)?'Resume':'Start'} session</button>${d==4||d==0&&S.rot>1?'<p>Pichhle 4 din ke baad 1 rest day lena recommended hai.</p>':''}`,d);h+=daily()}
+else if(view==='plan'){h='<h1>Schedule</h1><p>Sunday band. Day 4 aur 8 ke baad 1 rest day. Chhoota din skip nahi, aage shift hota hai.</p>'+DAYS.map((x,d)=>card(title(d)+(log(d)?.done?' ✓':''),`<p>${x[0]}<br>${nice(D[d])}</p><button data-view="${d}">Open</button>`,d)).join('')+card('Settings and backup',`<label><input type="checkbox" data-act="w1" ${S.w1?'checked':''}>First week: 1 set kam (till 8 Jan)</label><button data-act="csv">Export CSV</button> <button data-act="json">Export JSON</button><p>Restore JSON backup: <input type="file" id="imp" accept=".json"></p><button data-act="rot">Next Rotation</button>`)}
+else{const d=view,L=log(d),P=log(d,S.rot-1),low=leg(d);
+h=`<h1>${title(d)}</h1><p><b>${DAYS[d][0]}</b><br>${DAYS[d][1]}</p>`;
+const warm=low?['5 min easy cycling','Bodyweight squats + leg swings','3–4 ramp sets before squats']:['Cat-Cow 60 s','Thread the Needle 45 s/side','Doorway Chest Stretch 30 s/side','Band External Rotations 2×15/arm','2–4 ramp sets before first big lift'];
+h+=card('Warm-up',warm.map((x,i)=>box('c','w'+i,x)).join(''),d);
+ex(d).forEach((e,i)=>{const top=parseInt(e.reps.split('-').pop()),up=P&&top&&[...Array(e.s).keys()].every(s=>+P.sets[i+'-'+s]?.r>=top);
+let rows='';for(let s=0;s<e.s;s++){const k=i+'-'+s,x=L?.sets[k]||{},p=P?.sets[k];rows+=`<div class="row"><b>${s+1}</b><input inputmode="decimal" aria-label="kg" data-k="${k}" data-f="w" value="${esc(x.w)}" placeholder="${p?.w?'last '+esc(p.w):'kg'}"><input inputmode="decimal" aria-label="${e.u}" data-k="${k}" data-f="r" value="${esc(x.r)}" placeholder="${p?.r?'last '+esc(p.r):e.u}"><input aria-label="notes" data-k="${k}" data-f="n" value="${esc(x.n)}" placeholder="RPE / note"><button aria-label="set done" class="${x.ok?'ok':''}" data-set="${k}" data-rest="${e.rest}">✓</button></div>`}
+const lower=low&&(d==3?i<6:i<8)||d==1&&i==0;
+h+=card(`${i+1}. ${e.n}`,`<small>${e.m}<br>${e.s} sets × ${e.reps} · rest ${e.rest} s · ${[0,1].includes(i)||low&&i<3?'1–2':'0–1'} RIR</small>${up?`<p><b>Weight badhao: +${lower?5:2.5} kg</b></p>`:''}${rows}`,d)});
+h+=card('Incline walk (10–15 min, no handrails)',`<div class="row" style="grid-template-columns:1fr 1fr 1fr">${[['min','Minutes'],['inc','Incline %'],['spd','km/h']].map(([k,t])=>`<input inputmode="decimal" data-cardio="${k}" placeholder="${t}" aria-label="${t}" value="${esc(L?.c[k])}">`).join('')}</div>${box('c','walk','Cardio done')}`,d);
+if(low)h+=card('Flexibility, 5 min',["World's Greatest Stretch 45 s/side",'Pigeon Pose 40 s/side','Couch Stretch 40 s/side','Seated Hamstring 30 s/side'].map((x,i)=>box('c','f'+i,x)).join(''),d);
+h+=daily()+`<h2>Total volume: <span id="vol">${vol(d)}</span> kg</h2><button class="go" data-act="finish">${L?.done?'Session saved ✓':'Finish session'}</button>`}
+$('#m').innerHTML=h}
+let end=0,ac;
+function tick(){if(!end)return;const s=Math.ceil((end-Date.now())/1000);if(s<=0){end=0;$('#tv').textContent='Rest over, next set!';if(ac){const o=ac.createOscillator();o.connect(ac.destination);o.start();o.stop(ac.currentTime+.6)}return}$('#tv').textContent='Rest '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+setInterval(tick,500);
+function download(name,text,type){const f=new File([text],name,{type});if(navigator.canShare?.({files:[f]}))return navigator.share({files:[f]}).catch(()=>{});const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-view],[data-set],[data-act]');if(!b)return;const{view:v,set,act}=b.dataset;
+if(v!=null){view=isNaN(v)?v:+v;render();scrollTo(0,0)}
+else if(set){const x=mk(view).sets[set]||(mk(view).sets[set]={});x.ok=!x.ok;b.classList.toggle('ok',x.ok);save();if(x.ok){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();end=Date.now()+b.dataset.rest*1000;$('#t').style.display='flex';tick()}}
+else if(act=='add'){end=(end||Date.now())+30000;tick()}
+else if(act=='stop'){end=0;$('#t').style.display='none'}
+else if(act=='w1'){S.w1=b.checked;save()}
+else if(act=='finish'){const L=mk(view);if(!Object.keys(L.sets).length&&!confirm('Koi set log nahi hua. Phir bhi finish karein?'))return;L.done=L.done||iso(new Date());save();view='today';render();scrollTo(0,0)}
+else if(act=='rot'){if(next()!=null&&!confirm('Rotation adhoori hai. Agli shuru karein?'))return;S.rot++;view='today';save();render()}
+else if(act=='json')download('vivek-gym.json',JSON.stringify(S),'application/json');
+else if(act=='csv'){const rows=[['rotation','day','date','exercise','set','kg','reps_or_sec_or_m','notes']];for(const[k,l]of Object.entries(S.logs)){const[r,d]=k.split('-').map(Number);for(const[j,x]of Object.entries(l.sets)){const[i,s]=j.split('-').map(Number);rows.push([r,d+1,l.done||'',ex(d)[i].n,s+1,x.w,x.r,x.n])}}download('vivek-gym.csv',rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}});
+document.addEventListener('input',ev=>{const t=ev.target,{k,f,cardio,chk}=t.dataset;
+if(f){const L=mk(view);(L.sets[k]||(L.sets[k]={}))[f]=t.value;$('#vol').textContent=vol(view)}
+else if(cardio)mk(view).c[cardio]=t.value;
+else if(chk=='c')mk(view).c[k]=t.checked;
+else if(chk){const d=iso(new Date());(S.daily[d]||(S.daily[d]={}))[k]=t.checked}
+else return;save()});
+document.addEventListener('change',async ev=>{if(ev.target.id!='imp')return;try{const o=JSON.parse(await ev.target.files[0].text());if(!o.logs)throw 0;if(confirm('Current data replace karein?')){S=o;canSave=true;save();render()}}catch(e){alert('Ye backup file sahi nahi hai.')}});
+$('#mf').href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({name:'Vivek Gym',display:'standalone',start_url:location.href.split('#')[0],icons:[{src:$('[rel=apple-touch-icon]').href,sizes:'180x180',type:'image/png'}]}));
+if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+</script></body></html>
